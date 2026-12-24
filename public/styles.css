@@ -31,3 +31,105 @@
 .player-row.opy-ps-clickable:hover{background:rgba(232,193,108,.08)}
 .podium-place.opy-ps-clickable:hover{border-color:rgba(241,202,106,.68);background:rgba(232,193,108,.1)}
 .opy-stat-hint{display:inline-block;font-size:11px;opacity:.78;margin-left:3px;vertical-align:middle}
+
+/* Boutique Auction Tabletop Polish */
+.felt-table{background:radial-gradient(ellipse at 50% 42%,rgba(28,84,58,.96) 0%,rgba(14,45,33,.97) 58%,rgba(8,27,21,.99) 100%);transition:box-shadow .32s ease,border-color .32s ease}
+.felt-table:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:repeating-linear-gradient(45deg,rgba(232,193,108,.35) 0 1px,transparent 1px 11px),repeating-linear-gradient(-45deg,rgba(232,193,108,.28) 0 1px,transparent 1px 11px)}
+.felt-table.is-my-turn{border-color:rgba(247,218,136,.68);box-shadow:0 18px 65px rgba(0,0,0,.35),0 0 34px rgba(232,193,108,.18),inset 0 0 28px rgba(246,214,125,.12)}
+.phase-chip.is-urgent{border-color:rgba(247,218,136,.78);background:rgba(232,193,108,.18);color:#fff2c6;box-shadow:0 0 18px rgba(232,193,108,.22)}
+
+.retreat-medal{position:relative;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,opacity .22s ease}
+.retreat-order{display:block;font-size:9.5px;letter-spacing:.06em;color:#d8c48d}
+.retreat-medal.is-next{border-color:rgba(250,221,134,.92);background:linear-gradient(145deg,rgba(242,199,94,.32),rgba(66,53,18,.58));box-shadow:0 0 20px rgba(242,201,102,.28),inset 0 0 16px rgba(255,233,166,.15);transform:translateY(-2px)}
+.retreat-medal.is-zero{border-style:dashed;opacity:.68;background:rgba(12,28,22,.55);color:#9eb0a3}
+
+.auction-status-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto 4px;position:relative;z-index:2}
+.auction-status-bar .highest-bid{margin:0!important;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:11.5px;background:rgba(4,16,12,.76);border:1px solid rgba(232,193,108,.34);border-radius:999px;transition:transform .2s ease,box-shadow .2s ease}
+.highest-bid.bid-pulse{animation:bidPop .42s cubic-bezier(.22,1,.36,1)}
+@keyframes bidPop{0%{transform:scale(1)}40%{transform:scale(1.09);box-shadow:0 0 24px rgba(246,214,125,.48);border-color:rgba(247,223,161,.9)}100%{transform:scale(1)}}
+.bidder-tag{display:inline-flex;align-items:center;gap:5px;color:#f5e2ad;font-weight:600}
+.bidder-tag i{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+.pass-preview{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:11px;color:#d6f5e3;background:rgba(22,101,72,.38);border:1px solid rgba(110,231,183,.42)}
+.pass-preview b{color:#a7f3d0}
+.pass-preview.is-final-offer{color:#fff3cc;background:rgba(161,98,7,.38);border-color:rgba(250,204,21,.68);box-shadow:0 0 18px rgba(250,204,21,.2)}
+.pass-preview.is-final-offer b{color:#fde68a}
+.pass-preview.is-warn{color:#fed7aa;background:rgba(154,52,18,.32);border-color:rgba(251,146,60,.45)}
+
+.stuffed-reminder{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:11px;color:#e5d9b6;background:rgba(7,24,18,.72);border:1px dashed rgba(232,193,108,.36)}
+.stuffed-reminder b{color:#f7dfa1}
+
+/* Dramatic Reveal Cards & Cancelled Strike-Through */
+.sack-card.is-my-sack-card{box-shadow:0 0 0 1.5px rgba(246,214,125,.65),0 10px 22px rgba(0,0,0,.5)}
+.mine-pill{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);padding:2px 7px;border-radius:999px;background:rgba(12,32,24,.9);border:1px solid rgba(246,214,125,.6);color:#f7dfa1;font-size:8.5px;font-weight:700;white-space:nowrap}
+
+.card.is-cancelled{filter:saturate(.42) brightness(.74)}
+.cancel-slash{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cancel-slash:before,.cancel-slash:after{content:'';position:absolute;left:-14%;right:-14%;top:50%;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(248,113,113,.95) 18%,rgba(254,202,202,.98) 50%,rgba(248,113,113,.95) 82%,transparent);box-shadow:0 0 10px rgba(220,38,38,.8)}
+.cancel-slash:before{transform:rotate(-28deg)}
+.cancel-slash:after{transform:rotate(28deg);opacity:.65}
+.stamp{z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.stamp-dog_used{top:auto;bottom:10px;transform:rotate(-6deg);border-color:#fdba74;color:#ffedd5;background:rgba(154,52,18,.88);font-size:9px;padding:3px 0}
+.stamp-rabbit{top:auto;bottom:10px;transform:none;border-color:#93c5fd;color:#e0f2fe;background:rgba(23,37,64,.86);font-size:8.5px;padding:3px 0}
+.card.dog-used{box-shadow:0 0 18px rgba(251,146,60,.45)}
+
+/* Quick Bid All-In & Keyboard Hints */
+.bid-compact-row .all-in-btn{background:linear-gradient(135deg,#f59e0b,#b45309);border-color:#fcd34d;color:#fffbeb;box-shadow:0 5px 18px rgba(217,119,6,.28)}
+.shortcut-hint{margin-top:8px;font-size:10.5px;color:#8fa396;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+kbd{display:inline-block;padding:1px 5px;margin-left:3px;border-radius:4px;font:600 9.5px var(--sans);line-height:1.3;color:#f4e3b2;background:rgba(255,255,255,.08);border:1px solid rgba(232,193,108,.3);vertical-align:middle}
+.gold-button kbd{color:#1c2517;background:rgba(255,255,255,.35);border-color:rgba(23,35,26,.28)}
+
+/* Active-Bidder Spotlight & Coin Transfer Feedback */
+.player-row{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.player-row.is-active-turn{background:linear-gradient(90deg,rgba(232,193,108,.16),rgba(232,193,108,.04));border-radius:9px;padding:11px 8px;margin:0 -8px;box-shadow:inset 3px 0 0 #f6d67d,0 0 18px rgba(232,193,108,.12)}
+.player-row.is-passed{opacity:.66}
+.player-status.active{background:rgba(246,214,125,.24);color:#fff2c6;border:1px solid rgba(246,214,125,.48)}
+.me-tag{font-style:normal;font-size:9px;padding:1px 5px;border-radius:999px;background:rgba(110,231,183,.16);color:#a7f3d0;margin-left:4px}
+.lead-tag,.start-tag{font-size:11px;margin-left:3px;color:#f6d67d}
+.stat-coins{display:inline-flex;align-items:center;gap:3px}
+.stat-coins b{color:#f7dfa1}
+.coin-delta{display:inline-block;padding:0 5px;border-radius:999px;font-size:9.5px;font-weight:700;animation:coinFloat .45s ease-out}
+.coin-delta.up{color:#86efac;background:rgba(22,163,74,.25)}
+.coin-delta.down{color:#fda4af;background:rgba(190,18,60,.25)}
+@keyframes coinFloat{0%{opacity:0;transform:translateY(6px) scale(.85)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+.mini-cats{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0 16px}
+.mini-cat{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;border:1px solid transparent}
+.mini-cat.pos{background:rgba(232,193,108,.14);border-color:rgba(232,193,108,.3);color:#f5dc93}
+.mini-cat.neg{background:rgba(225,29,72,.16);border-color:rgba(251,113,133,.32);color:#fda4af}
+
+/* Revealed Card History Tracker & Desktop/Mobile Tabs */
+.feed-tabs{display:flex;gap:6px;margin-bottom:10px}
+.feed-tabs button{flex:1;min-height:32px;border:1px solid rgba(232,193,108,.2);border-radius:7px;color:#a4b3a6;background:rgba(4,16,12,.45);font-size:11px;font-weight:600;transition:.18s ease}
+.feed-tabs button.active{color:#fae3a0;background:rgba(232,193,108,.16);border-color:rgba(232,193,108,.55)}
+.history-list{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.history-round{padding:8px 9px;border-radius:8px;background:rgba(4,16,12,.52);border:1px solid rgba(232,193,108,.14)}
+.history-round-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;margin-bottom:6px;color:#d7e1d7}
+.history-round-head>b{color:#f5dc93;font-family:var(--serif)}
+.history-winner{display:inline-flex;align-items:center;gap:4px;color:#b8c7ba}
+.history-winner i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.history-winner b{color:#fae29a}
+.history-abandoned{color:#fca5a5;font-weight:600}
+.history-chips{display:flex;flex-wrap:wrap;gap:4px}
+.history-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:700;border:1px solid rgba(255,255,255,.12)}
+.history-chip i{width:5px;height:5px;border-radius:50%;display:inline-block}
+.hc-pos{background:rgba(21,58,42,.75);border-color:rgba(232,193,108,.38);color:#f7dfa1}
+.hc-neg{background:rgba(68,18,32,.75);border-color:rgba(251,113,133,.4);color:#fda4af}
+.hc-bigdog{background:rgba(76,34,16,.75);border-color:rgba(251,146,60,.45);color:#fdba74}
+.hc-smalldog{background:rgba(16,62,58,.75);border-color:rgba(94,234,212,.45);color:#5eead4}
+.hc-rabbit{background:rgba(24,42,64,.75);border-color:rgba(147,197,253,.38);color:#bfdbfe}
+.history-chip.is-struck{opacity:.5;text-decoration:line-through;text-decoration-color:#f87171}
+
+.inline-winner{color:#fae29a;text-decoration:underline dotted rgba(246,214,125,.55);text-underline-offset:3px}
+.podium-note{text-align:center;margin:-6px 0 8px}
+.podium-place.is-winner{border-color:#f1cc70;background:linear-gradient(160deg,rgba(232,193,108,.18),rgba(9,27,21,.92));box-shadow:0 0 24px rgba(232,193,108,.2)}
+
+@media (max-width:760px){
+  .shortcut-hint{display:none}
+  .auction-status-bar{gap:6px;margin-top:8px}
+  .pass-preview,.stuffed-reminder{font-size:10px;padding:5px 9px}
+  .bid-compact-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.felt-table,.retreat-medal,.highest-bid,.coin-delta{transition:none!important;animation:none!important}
+}

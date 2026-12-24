@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071713">
   <title>袋中猫 · CAT IN THE SACK | OpenPlayYard</title>
-  <link rel="stylesheet" href="styles.css?v=20261224a">
+  <link rel="stylesheet" href="styles.css?v=20261225a">
 </head>
 <body>
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
@@ -25,7 +25,7 @@
           <div class="join-row"><input id="roomCodeInput" maxlength="4" placeholder="房间码" aria-label="四位房间码"><button id="joinBtn" class="outline-button">加入</button></div>
           <div class="section-heading rooms-heading"><span>公开房间</span><button id="refreshRooms" class="icon-button" title="刷新">↻</button></div><div id="roomsList" class="rooms-list"><div class="empty-state">正在寻找可加入的房间…</div></div>
         </article>
-        <aside class="glass-panel intro-panel"><div class="panel-kicker">一局只需三步</div><div class="step"><b>01</b><div><strong>暗装袋</strong><p>开局随机暗弃 1 张，每轮秘密塞 1 张牌进袋。</p></div><span>♧</span></div><div class="step"><b>02</b><div><strong>竞价 / 撤退</strong><p>竞拍整袋，或先退一步领走金币。</p></div><span>◉</span></div><div class="step"><b>03</b><div><strong>狗猫结算</strong><p>翻开袋中牌，狗狗会改变结局。</p></div><span>♢</span></div><div class="intro-foot">3–5 位玩家 <i>·</i> 共 9 轮 <i>·</i> 猫牌与金币决胜</div></aside>
+        <aside class="glass-panel intro-panel"><div class="panel-kicker">一局只需三步</div><div class="step"><b>01</b><div><strong>暗装袋</strong><p>每人 10 张牌随机暗弃 1 张，开局领 15 金币，每轮暗塞 1 张进袋。</p></div><span>♧</span></div><div class="step"><b>02</b><div><strong>竞价 / 撤退</strong><p>加价竞拍整袋，或及时撤退领走递增金币并翻开下一张暗牌。</p></div><span>◉</span></div><div class="step"><b>03</b><div><strong>狗猫结算</strong><p>单犬吓跑对应猫、多犬互咬退场；9 轮后按猫分 + 金币决胜。</p></div><span>♢</span></div><div class="intro-foot">3–5 位玩家 <i>·</i> 共 9 轮 <i>·</i> 初始 15 金币 <i>·</i> 同分比猫分</div></aside>
       </div>
     </section>
     <section id="waitingView" class="view waiting-view hidden">
@@ -35,17 +35,18 @@
     </section>
     <section id="gameView" class="view game-view hidden">
       <div class="game-header"><div><div class="eyebrow">袋中猫 · AUCTION TABLE</div><h1>第 <b id="roundNum">1</b><small> / 9 轮</small></h1></div><div class="phase-chip" id="phaseBadge">装袋阶段</div><div class="turn-note" id="turnNote">等待玩家行动</div></div>
-      <div class="game-layout"><div class="table-column"><div class="felt-table glass-panel">
-        <div class="retreat-track" id="retreatTrack"></div><div class="highest-bid" id="highestBid">当前最高价 <b>0</b> 💰</div>
-        <div class="sack-row" id="sackRow"></div><div class="table-caption">THE AUCTION SACK <span>✦</span></div>
+      <div class="game-layout"><div class="table-column"><div class="felt-table glass-panel" id="feltTable">
+        <div class="retreat-track" id="retreatTrack"></div>
+        <div class="auction-status-bar"><div class="highest-bid" id="highestBid">当前最高价 <b>0</b> 💰</div><div class="pass-preview hidden" id="passPreview"></div><div class="stuffed-reminder hidden" id="myStuffedBadge"></div></div>
+        <div class="sack-row" id="sackRow"></div><div class="table-caption">THE BURLAP AUCTION SACK <span>✦</span></div>
       </div><div class="action-dock glass-panel" id="actionDock"></div>
       <div class="hand-panel glass-panel"><div class="section-heading"><span>你的手牌</span><span id="handHint" class="muted"></span></div><div class="hand-row" id="handRow"></div></div></div>
-      <aside class="sidebar"><div class="glass-panel players-panel"><div class="section-heading"><span>牌桌玩家</span><span class="muted">COINS & CATS</span></div><div id="playersList"></div></div><details class="glass-panel feed-panel"><summary class="feed-summary"><span>📜 行动记录 &amp; 房间聊天</span><span class="toggle-hint">展开查看 ▾</span></summary><div class="feed-body"><div class="mobile-tabs"><button class="active" data-tab="logs">行动记录</button><button data-tab="chat">房间聊天</button></div><div class="feed-content" id="logsTab"><div class="section-heading"><span>行动记录</span></div><div id="logsList" class="logs-list"></div></div><div class="feed-content hidden" id="chatTab"><div class="section-heading"><span>房间聊天</span></div><div id="gameChat" class="chat-messages"></div><form class="chat-form" id="gameChatForm"><input id="gameChatInput" maxlength="240" placeholder="发送消息…"><button aria-label="发送">↑</button></form></div></div></details></aside></div>
+      <aside class="sidebar"><div class="glass-panel players-panel"><div class="section-heading"><span>牌桌玩家</span><span class="muted">COINS &amp; CATS</span></div><div id="playersList"></div></div><details class="glass-panel feed-panel" open><summary class="feed-summary"><span>🗂 已现牌 · 记录 · 聊天</span><span class="toggle-hint">展开 ▾</span></summary><div class="feed-body"><div class="feed-tabs"><button class="active" data-tab="history">已现牌</button><button data-tab="logs">记录</button><button data-tab="chat">聊天</button></div><div class="feed-content" id="historyTab"><div id="historyList" class="history-list"><div class="empty-state">首轮揭晓后将在此追踪全部已现牌</div></div></div><div class="feed-content hidden" id="logsTab"><div id="logsList" class="logs-list"></div></div><div class="feed-content hidden" id="chatTab"><div id="gameChat" class="chat-messages"></div><form class="chat-form" id="gameChatForm"><input id="gameChatInput" maxlength="240" placeholder="发送消息…"><button aria-label="发送">↑</button></form></div></div></details></aside></div>
     </section>
   </main>
   <div id="toast" role="status" class="toast"></div>
   <div id="modalBackdrop" class="modal-backdrop hidden"><section class="modal glass-panel" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="关闭">×</button><div id="modalContent"></div></section></div>
   <script src="/js/opy-player-stats.js"></script>
-  <script src="audio.js?v=20261224a"></script><script src="vfx.js?v=20261224a"></script><script src="tutorial.js?v=20261224a"></script><script src="app.js?v=20261224a"></script>
+  <script src="audio.js?v=20261225a"></script><script src="vfx.js?v=20261225a"></script><script src="tutorial.js?v=20261225a"></script><script src="app.js?v=20261225a"></script>
 </body>
 </html>

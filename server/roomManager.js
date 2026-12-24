@@ -232,14 +232,14 @@ class RoomManager {
     if (!hasAi && humanMembers.length >= 2) {
       const rankings = room.game.rankings || [];
       const topScore = rankings[0]?.totalScore;
-      const topCoins = rankings[0]?.coins;
+      const topCatScore = rankings[0]?.catScore;
       const opyPlayers = rankings.map((r) => {
         const member = memberById.get(r.id);
         return {
           user_id: member?.userId || '',
           is_winner: typeof r.isWinner === 'boolean'
             ? r.isWinner
-            : (r.totalScore === topScore && r.coins === topCoins),
+            : (r.totalScore === topScore && r.catScore === topCatScore),
           score: Number(r.totalScore) || 0,
           is_bot: false,
         };

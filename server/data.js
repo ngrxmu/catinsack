@@ -15,4 +15,4 @@ function getRetreatTrack(playerCount) {
   return ({ 3: [3, 6], 4: [2, 4, 6], 5: [2, 3, 4, 6] })[playerCount] || [];
 }
 
-module.exports = { PLAYER_COLORS, STARTING_COINS, createPlayerDeck, getRetreatTrack };
+module.exports = { PLAYER_COLORS, STARTING_COINS, CARD_DEFINITIONS, createPlayerDeck, getRetreatTrack };
