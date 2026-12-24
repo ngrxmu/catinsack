@@ -1,0 +1,14 @@
+{
+  "name": "arcade-catinsack",
+  "version": "1.0.0",
+  "description": "OpenPlayYard Cat in the Sack (袋中猫) multiplayer bluffing & auction board game",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node server/test.js && node test/auth.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

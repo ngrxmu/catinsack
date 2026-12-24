@@ -1,0 +1,20 @@
+[Unit]
+Description=Cat in the Sack (袋中猫) Multiplayer Web Board Game
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/catinsack
+ExecStart=/usr/bin/node /opt/catinsack/server/index.js
+Environment=HOST=127.0.0.1
+Environment=PORT=3009
+Environment=TRUST_PROXY_AUTH=1
+DynamicUser=yes
+StateDirectory=catinsack
+StateDirectoryMode=0700
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
