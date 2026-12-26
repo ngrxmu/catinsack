@@ -395,8 +395,13 @@ async function run() {
     }
 
     assert.strictEqual(latestRoomState(m1.inbox).room.game.phase, 'GAME_OVER');
-    await sleep(120);
-    assert.strictEqual(mockOpy.received.length, 1, 'Mid-game AI takeover match must NOT be reported to OpenPlayYard');
+    await waitFor(() => mockOpy.received.length === 2);
+    assert.strictEqual(mockOpy.received[1].has_ai, true);
+    assert.strictEqual(mockOpy.received[1].players.length, 3);
+    assert.deepStrictEqual(
+      mockOpy.received[1].players.map((p) => p.user_id).sort(),
+      ['301', '302', '303']
+    );
 
     m1.ws.close();
     m2.ws.close();

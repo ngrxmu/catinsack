@@ -25,10 +25,15 @@ function reportOpenPlayYardMatch(payload) {
         timeout: 2500,
       },
       (res) => {
+        if (res.statusCode && (res.statusCode < 200 || res.statusCode >= 300)) {
+          console.warn('[catinsack-opy] match report HTTP', res.statusCode);
+        }
         res.resume();
       }
     );
-    req.on('error', () => {});
+    req.on('error', (err) => {
+      console.warn('[catinsack-opy] match report failed:', err?.message || err);
+    });
     req.on('timeout', () => req.destroy());
     req.write(body);
     req.end();
@@ -226,32 +231,33 @@ class RoomManager {
 
     const memberById = new Map(room.players.map((m) => [m.id, m]));
     const hasAi = Boolean(room.aiParticipated) || room.players.some((p) => p.isBot || p.autoBot);
-    const humanMembers = room.players.filter((p) => !p.isBot && !p.autoBot);
 
-    // 仅上报纯真人对局（不含 AI 补位或中途 AI 托管）且全部绑定 OpenPlayYard 数字账号
-    if (!hasAi && humanMembers.length >= 2) {
-      const rankings = room.game.rankings || [];
-      const topScore = rankings[0]?.totalScore;
-      const topCatScore = rankings[0]?.catScore;
-      const opyPlayers = rankings.map((r) => {
-        const member = memberById.get(r.id);
-        return {
-          user_id: member?.userId || '',
+    // 只要开局有 >=2 名已登录真人玩家，无论是否有 AI 补位或中途 AI 接管均按原真人账号记账
+    const rankings = room.game.rankings || [];
+    const topScore = rankings[0]?.totalScore;
+    const topCatScore = rankings[0]?.catScore;
+    const opyPlayers = [];
+    for (const r of rankings) {
+      const member = memberById.get(r.id);
+      const uid = member?.userId ? String(member.userId).trim() : '';
+      if (/^\d+$/.test(uid)) {
+        opyPlayers.push({
+          user_id: uid,
           is_winner: typeof r.isWinner === 'boolean'
             ? r.isWinner
             : (r.totalScore === topScore && r.catScore === topCatScore),
           score: Number(r.totalScore) || 0,
           is_bot: false,
-        };
-      });
-      if (opyPlayers.length >= 2 && opyPlayers.every((p) => /^\d+$/.test(String(p.user_id)))) {
-        reportOpenPlayYardMatch({
-          match_id: `catinsack:${room.code}:${room.matchStartedAt || Date.now()}`,
-          game_slug: 'catinsack',
-          has_ai: false,
-          players: opyPlayers,
         });
       }
+    }
+    if (opyPlayers.length >= 2) {
+      reportOpenPlayYardMatch({
+        match_id: `catinsack:${room.code}:${room.matchStartedAt || Date.now()}`,
+        game_slug: 'catinsack',
+        has_ai: hasAi,
+        players: opyPlayers,
+      });
     }
 
     this.broadcastLobby();
@@ -545,7 +551,10 @@ class RoomManager {
       room.aiParticipated = false;
       room.players = room.players.filter((p) => p.isBot || p.online);
       for (const p of room.players) {
-        if (!p.isBot && p.autoBot) {
+        if (p.isBot) {
+          p.userId = '';
+          p.username = '';
+        } else if (p.autoBot) {
           p.autoBot = false;
           p.name = p.baseName || p.name;
         }
